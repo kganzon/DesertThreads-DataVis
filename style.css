@@ -1,0 +1,41 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b151b;color:#e4eeee;font:14px system-ui,Arial,sans-serif;overflow:hidden}#canvas-holder{position:absolute;inset:0}canvas{display:block}#panel{position:absolute;top:16px;right:16px;width:285px;max-height:calc(100vh - 32px);overflow:auto;background:rgba(8,20,27,.88);border:1px solid #45606a;border-radius:13px;padding:17px;backdrop-filter:blur(12px)}h1{font-size:13px;letter-spacing:.12em;margin:0 0 20px}label{display:block;margin:12px 0;font-size:12px}select,input[type=range]{display:block;width:100%;margin-top:7px}select,button{background:#20343c;color:#e4eeee;border:1px solid #57717a;border-radius:6px;padding:8px}button{cursor:pointer}.actions{display:flex;gap:8px}.actions button{flex:1}input[type=checkbox]{vertical-align:middle}#readings{border-top:1px solid #45606a;margin-top:18px;padding-top:13px;line-height:1.9;font-variant-numeric:tabular-nums}#status{font-size:12px;color:#9fd9d1}.hint{font-size:11px;color:#a0b4bd;line-height:1.5}@media(max-width:600px){#panel{width:230px;top:8px;right:8px;padding:12px}}
+
+#panel label span{float:right;color:#9fd9d1;font-variant-numeric:tabular-nums}input[type=range]{accent-color:#7dded1;cursor:pointer}
+
+/* Pre-launch calibration screen */
+#panel[hidden],#launch-screen[hidden]{display:none!important}
+#launch-screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(5,14,20,.95);padding:20px;overflow:auto}
+.launch-card{width:min(460px,100%);padding:32px;background:#13242b;border:1px solid #4d717b;border-radius:18px;box-shadow:0 22px 80px #0009}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#8edccf}
+.launch-card h2{font-size:27px;line-height:1.2;margin:12px 0}
+.launch-card p{color:#b5c9cf;line-height:1.5;font-size:13px}
+.launch-card label{font-size:14px;margin:24px 0 8px}
+.launch-card label strong{float:right;color:#8de2d1;font-variant-numeric:tabular-nums}
+.launch-card input[type=range]{width:100%;accent-color:#8de2d1}
+.range-ends{display:flex;justify-content:space-between;color:#9eb7be;font-size:11px;margin-top:4px}
+.launch-card .launch-note{margin-top:25px;font-size:12px}
+button.primary{width:100%;padding:13px;margin-top:12px;background:#85ddcb;color:#09252a;border:0;font-size:15px;font-weight:700}
+#panel .actions{flex-wrap:wrap}#panel .actions button{min-width:65px}
+
+/* Animated pre-launch calibration preview */
+.launch-card{width:min(560px,100%);padding:26px 30px}
+.preview-heading{display:flex;align-items:center;justify-content:space-between;margin-top:24px;margin-bottom:9px;color:#c9e6e3;font-size:11px;font-weight:700;letter-spacing:.09em}
+.preview-badge{color:#9ebac2;font-size:9px;font-weight:500;letter-spacing:.06em}
+.preview-frame{position:relative;overflow:hidden;border-radius:12px;border:1px solid #45636b;background:#07141a;aspect-ratio:16/9}
+#settingsPreview{width:100%;height:100%;display:block}
+.preview-watermark{position:absolute;bottom:8px;left:10px;color:#d4e5e6;font-size:10px;text-shadow:0 1px 5px #000}
+.launch-card .preview-description{font-size:11px;margin:8px 0 0;color:#a9c3c8}
+@media(max-height:760px){.launch-card{padding:16px 22px}.launch-card label{margin-top:12px}.launch-card .launch-note{margin-top:12px}}
+
+/* Collapsible exhibition menu */
+#canvas-holder {position:fixed;inset:0;z-index:0}
+#canvas-holder canvas {display:block}
+.menu-toggle {position:fixed;top:20px;right:20px;z-index:1001;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(10,25,32,.7);color:white;font-size:25px;cursor:pointer;backdrop-filter:blur(12px)}
+.menu-toggle:hover {background:rgba(10,25,32,.95)}
+.menu-toggle:focus-visible {outline:2px solid #91dccc;outline-offset:3px}
+.menu-toggle[hidden],#panel[hidden] {display:none!important}
+#panel {position:fixed;top:0;right:0;bottom:0;left:auto;width:min(360px,92vw);height:100dvh;max-height:none;box-sizing:border-box;z-index:1000;overflow-x:hidden;overflow-y:auto;padding:82px 24px 32px;border-radius:0;background:rgba(10,25,32,.94);color:white;backdrop-filter:blur(18px);transform:translateX(105%);pointer-events:none;transition:transform .3s ease}
+#panel.menu-open {transform:translateX(0);pointer-events:auto}
+body:not(.visualization-active) .menu-toggle {display:none!important}
+@media(max-width:600px){.menu-toggle{top:12px;right:12px;width:44px;height:44px}#panel{width:min(320px,92vw)}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
